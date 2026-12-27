@@ -72,3 +72,24 @@ repo:
 2. JWT `tenant` claim (if authenticated)
 3. Subdomain (`acme.proxy-turn-vk-android.example.com` → tenant `acme`)
 4. Default tenant (if no resolution)
+
+
+## Kubernetes
+
+Deploy proxy-turn-vk-android to Kubernetes using Helm:
+
+```bash
+# Add chart
+helm repo add proxy-turn-vk-android https://charts.example.com
+helm repo update
+
+# Install
+helm install my-proxy-turn-vk-android proxy-turn-vk-android/proxy-turn-vk-android \
+  --namespace default \
+  --set image.tag=v1.2.0
+```
+
+### Values
+See [values.yaml](helm/proxy-turn-vk-android/values.yaml) for all configuration options.
+### Ingress
+Comes with optional Ingress + TLS via cert-manager.
